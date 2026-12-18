@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local laboratory files
+/example.txt
+/working.txt
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local environment variables
+.env
