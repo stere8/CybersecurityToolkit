@@ -7,6 +7,7 @@ def hash_file(file_path):
         return hash_data.hexdigest()
 
 
-file = input("Paste the path to the file to hash")
+if __name__ == "__main__":
 
-print(hash_file(file))
+    file = input("Paste the path to the file to hash: ")
+    print(hash_file(file))
