@@ -1,10 +1,16 @@
 import hashlib
 
+
 def hash_file(file_path):
-    with open(file_path,"rb") as handle:
-        read_bytes = handle.read()
-        hash_data = hashlib.sha256(read_bytes)
-        return hash_data.hexdigest()
+    digest = hashlib.sha256()
+    with open(file_path, "rb") as stream:
+        while True:
+            reacived = stream.read(64 * 1024)
+            if reacived == b"":
+                break
+            digest.update(reacived)
+
+        return digest.hexdigest()
 
 
 if __name__ == "__main__":
